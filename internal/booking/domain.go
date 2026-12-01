@@ -1,6 +1,7 @@
 package booking
 
 import (
+	"context"
 	"errors"
 	"time"
 )
@@ -20,6 +21,9 @@ type Booking struct {
 }
 
 type BookingStore interface {
-	Book(Booking) error
+	Book(Booking) (Booking, error)
 	ListBookings(string) []Booking
+
+	Confirm(context.Context, string, string) (Booking, error)
+	Release(context.Context, string, string) error
 }
